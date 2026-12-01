@@ -17,7 +17,7 @@ class Links
             'settings' => sprintf(
                 '<a href="%1$s">%2$s</a>',
                 MonnifySettings::getSettingsUrl(),
-                __('Settings', 'give-monnify')
+                __('Settings', 'give-monnify-gateway')
             ),
         );
 

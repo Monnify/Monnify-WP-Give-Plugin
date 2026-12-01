@@ -18,7 +18,7 @@ use GiveMonnify\Monnify\ServiceProvider as MonnifyServiceProvider;
  * License:             GPLv3 or later
  * License URI:         https://www.gnu.org/licenses/gpl-3.0.html
  * Requires Plugins:    give
- * Text Domain:         give-monnify
+ * Text Domain:         give-monnify-gateway
  */
 defined('ABSPATH') or exit;
 

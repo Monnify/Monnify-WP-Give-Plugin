@@ -36,7 +36,7 @@ class ProcessWebhookNotifications
 
                 $message = sprintf(
                     /* translators: 1. Monnify transaction reference. 2. Monnify refund status. */
-                    __('Donation refunded in Monnify for transaction reference: %1$s. Monnify refund status: %2$s', 'give-monnify'),
+                    __('Donation refunded in Monnify for transaction reference: %1$s. Monnify refund status: %2$s', 'give-monnify-gateway'),
                     $transactionReference,
                     $eventData->refundStatus ?? ''
                 );

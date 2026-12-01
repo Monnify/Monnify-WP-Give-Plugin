@@ -27,7 +27,7 @@ Give - Monnify Gateway adds Monnify as a payment gateway option for GiveWP donat
 == Installation ==
 
 1. Make sure GiveWP is installed and activated.
-2. Upload the plugin files to the `/wp-content/plugins/give-monnify` directory, or install the plugin through the WordPress plugins screen directly.
+2. Upload the plugin files to the `/wp-content/plugins/give-monnify-gateway` directory, or install the plugin through the WordPress plugins screen directly.
 3. Activate the plugin through the 'Plugins' screen in WordPress.
 4. Go to Give > Settings > Payment Gateways > Monnify and enter your Monnify API Key, Secret Key, and Contract Code (for Test and/or Live mode).
 5. Copy the generated Webhook URL into your Monnify dashboard's webhook settings.

@@ -28,7 +28,7 @@ class MonnifySettings
      */
     public static function registerSections($sections): array
     {
-        $sections['monnify'] = __('Monnify', 'give-monnify');
+        $sections['monnify'] = __('Monnify', 'give-monnify-gateway');
         return $sections;
     }
 
@@ -50,52 +50,52 @@ class MonnifySettings
         ];
 
         $settings[] = [
-            'name' => __('Monnify Webhooks', 'give-monnify'),
-            'desc' => __('In order for Monnify to function properly, you must configure your webhooks.', 'give-monnify'),
+            'name' => __('Monnify Webhooks', 'give-monnify-gateway'),
+            'desc' => __('In order for Monnify to function properly, you must configure your webhooks.', 'give-monnify-gateway'),
             'id' => 'monnify_webhooks',
-            'wrapper_class' => 'give-monnify-webhooks-tr',
+            'wrapper_class' => 'give-monnify-gateway-webhooks-tr',
             'type' => 'monnify_webhooks',
             'default' => MonnifyGateway::webhook()->getNotificationUrl(),
         ];
 
         $settings[] = [
-            'name' => __('Monnify Live API Key', 'give-monnify'),
-            'desc' => __('Enter your Monnify live API key.', 'give-monnify'),
+            'name' => __('Monnify Live API Key', 'give-monnify-gateway'),
+            'desc' => __('Enter your Monnify live API key.', 'give-monnify-gateway'),
             'id' => 'monnify_live_api_key',
             'type' => 'text',
         ];
 
         $settings[] = [
-            'name' => __('Monnify Live Secret Key', 'give-monnify'),
-            'desc' => __('Enter your Monnify live secret key.', 'give-monnify'),
+            'name' => __('Monnify Live Secret Key', 'give-monnify-gateway'),
+            'desc' => __('Enter your Monnify live secret key.', 'give-monnify-gateway'),
             'id' => 'monnify_live_secret_key',
             'type' => 'password',
         ];
 
         $settings[] = [
-            'name' => __('Monnify Live Contract Code', 'give-monnify'),
-            'desc' => __('Enter your Monnify live contract code.', 'give-monnify'),
+            'name' => __('Monnify Live Contract Code', 'give-monnify-gateway'),
+            'desc' => __('Enter your Monnify live contract code.', 'give-monnify-gateway'),
             'id' => 'monnify_live_contract_code',
             'type' => 'text',
         ];
 
         $settings[] = [
-            'name' => __('Monnify Test API Key', 'give-monnify'),
-            'desc' => __('Enter your Monnify test API key.', 'give-monnify'),
+            'name' => __('Monnify Test API Key', 'give-monnify-gateway'),
+            'desc' => __('Enter your Monnify test API key.', 'give-monnify-gateway'),
             'id' => 'monnify_test_api_key',
             'type' => 'text',
         ];
 
         $settings[] = [
-            'name' => __('Monnify Test Secret Key', 'give-monnify'),
-            'desc' => __('Enter your Monnify test secret key.', 'give-monnify'),
+            'name' => __('Monnify Test Secret Key', 'give-monnify-gateway'),
+            'desc' => __('Enter your Monnify test secret key.', 'give-monnify-gateway'),
             'id' => 'monnify_test_secret_key',
             'type' => 'password',
         ];
 
         $settings[] = [
-            'name' => __('Monnify Test Contract Code', 'give-monnify'),
-            'desc' => __('Enter your Monnify test contract code.', 'give-monnify'),
+            'name' => __('Monnify Test Contract Code', 'give-monnify-gateway'),
+            'desc' => __('Enter your Monnify test contract code.', 'give-monnify-gateway'),
             'id' => 'monnify_test_contract_code',
             'type' => 'text',
         ];
@@ -133,32 +133,32 @@ class MonnifySettings
         ?>
         <tr valign="top" class="<?php echo esc_attr($wrapperClass); ?>">
             <th scope="row" class="titledesc">
-                <label><?php esc_html_e('Monnify Webhooks', 'give-monnify'); ?></label>
+                <label><?php esc_html_e('Monnify Webhooks', 'give-monnify-gateway'); ?></label>
             </th>
             <td class="give-forminp give-forminp-api_key">
-                <div class="give-monnify-webhook-sync-wrap">
-                    <p class="give-monnify-webhook-explanation" style="margin-bottom: 15px;">
+                <div class="give-monnify-gateway-webhook-sync-wrap">
+                    <p class="give-monnify-gateway-webhook-explanation" style="margin-bottom: 15px;">
                         <?php
-                        esc_html_e('In order for Monnify to function properly, you must configure your Monnify webhooks.', 'give-monnify');
+                        esc_html_e('In order for Monnify to function properly, you must configure your Monnify webhooks.', 'give-monnify-gateway');
                         echo wp_kses_post(
                             ' ' . sprintf(
                                 /* translators: 1. Monnify account dashboard URL. */
-                                __('You can visit your <a href="%1$s" target="_blank">Monnify Account Dashboard</a> to add a new webhook.', 'give-monnify'),
+                                __('You can visit your <a href="%1$s" target="_blank">Monnify Account Dashboard</a> to add a new webhook.', 'give-monnify-gateway'),
                                 esc_url('https://app.monnify.com/')
                             )
                         );
                         echo ' ';
-                        esc_html_e('Please add a new webhook endpoint for the following URL:', 'give-monnify');
+                        esc_html_e('Please add a new webhook endpoint for the following URL:', 'give-monnify-gateway');
                         ?>
                     </p>
                     <p style="margin-bottom: 15px;">
-                        <strong><?php esc_html_e('Webhook URL:', 'give-monnify'); ?></strong>
+                        <strong><?php esc_html_e('Webhook URL:', 'give-monnify-gateway'); ?></strong>
                         <input style="width: 400px;" type="text" readonly
                             value="<?php echo esc_attr($webhookUrl); ?>" />
                     </p>
                 </div>
                 <p class="give-field-description">
-                    <?php esc_html_e('Monnify webhooks are critical to configure so that GiveWP can receive communication properly from the payment gateway, particularly for donations completed via bank transfer or USSD. Note: webhooks do not function on localhost or websites in maintenance mode.', 'give-monnify'); ?>
+                    <?php esc_html_e('Monnify webhooks are critical to configure so that GiveWP can receive communication properly from the payment gateway, particularly for donations completed via bank transfer or USSD. Note: webhooks do not function on localhost or websites in maintenance mode.', 'give-monnify-gateway'); ?>
                 </p>
             </td>
         </tr>

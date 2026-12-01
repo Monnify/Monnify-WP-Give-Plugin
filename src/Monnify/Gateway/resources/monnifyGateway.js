@@ -26,17 +26,17 @@
 					el(
 						"strong",
 						null,
-						__("Make your donation quickly and securely with Monnify", "give-monnify")
+						__("Make your donation quickly and securely with Monnify", "give-monnify-gateway")
 					)
 				),
 				el(
 					"p",
 					{ style: { fontSize: "0.8rem" } },
-					el("strong", null, __("How it works:", "give-monnify")),
+					el("strong", null, __("How it works:", "give-monnify-gateway")),
 					" ",
 					__(
 						"You will be redirected to Monnify to securely complete your donation, then brought back to this site to view your receipt.",
-						"give-monnify"
+						"give-monnify-gateway"
 					)
 				)
 			);

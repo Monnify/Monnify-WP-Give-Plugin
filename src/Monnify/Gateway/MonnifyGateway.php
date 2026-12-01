@@ -59,7 +59,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
      */
     public function getName(): string
     {
-        return __('Monnify', 'give-monnify');
+        return __('Monnify', 'give-monnify-gateway');
     }
 
     /**
@@ -67,7 +67,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
      */
     public function getPaymentMethodLabel(): string
     {
-        return __('Monnify', 'give-monnify');
+        return __('Monnify', 'give-monnify-gateway');
     }
 
     /**
@@ -88,9 +88,9 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
                 </p>
             </div>',
             esc_url(GIVE_MONNIFY_URL . 'src/Monnify/Gateway/resources/images/logo.png'),
-            esc_html__('Make your donation quickly and securely with Monnify', 'give-monnify'),
-            esc_html__('How it works:', 'give-monnify'),
-            esc_html__('You will be redirected to Monnify to securely complete your donation, then brought back to this site to view your receipt.', 'give-monnify')
+            esc_html__('Make your donation quickly and securely with Monnify', 'give-monnify-gateway'),
+            esc_html__('How it works:', 'give-monnify-gateway'),
+            esc_html__('You will be redirected to Monnify to securely complete your donation, then brought back to this site to view your receipt.', 'give-monnify-gateway')
         );
     }
 
@@ -104,7 +104,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
 
             if (empty($response->checkoutUrl)) {
                 throw new PaymentGatewayException(
-                    esc_html__('Unable to initialize Monnify transaction.', 'give-monnify')
+                    esc_html__('Unable to initialize Monnify transaction.', 'give-monnify-gateway')
                 );
             }
 
@@ -116,7 +116,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
             throw new PaymentGatewayException(
                 sprintf(
                     /* translators: Monnify error message. */
-                    esc_html__('Monnify Error: %s', 'give-monnify'),
+                    esc_html__('Monnify Error: %s', 'give-monnify-gateway'),
                     esc_html( $e->getMessage() )
                 )
             );
@@ -132,7 +132,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
 
         if (empty($transactionReference)) {
             throw new PaymentGatewayException(
-                esc_html__('No Monnify transaction reference found for this payment.', 'give-monnify')
+                esc_html__('No Monnify transaction reference found for this payment.', 'give-monnify-gateway')
             );
         }
 
@@ -143,7 +143,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
                 'refundAmount' => (float) $donation->amount->formatToDecimal(),
                 'refundReason' => sprintf(
                     /* translators: Refund reason sent to Monnify. %d: donation ID. */
-                    __('Refund for donation #%d', 'give-monnify'),
+                    __('Refund for donation #%d', 'give-monnify-gateway'),
                     $donation->id
                 ),
             ]);
@@ -161,7 +161,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
                 ]);
 
                 throw new PaymentGatewayException(
-                    esc_html__('Unable to refund Monnify transaction. Please check the Monnify dashboard.', 'give-monnify')
+                    esc_html__('Unable to refund Monnify transaction. Please check the Monnify dashboard.', 'give-monnify-gateway')
                 );
             }
 
@@ -169,7 +169,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
                 'donationId' => $donation->id,
                 'content' => sprintf(
                     /* translators: Donation note. %1$s: transaction reference, %2$s: refund status. */
-                    __('Donation refunded in Monnify for transaction reference: %1$s. Monnify refund status: %2$s', 'give-monnify'),
+                    __('Donation refunded in Monnify for transaction reference: %1$s. Monnify refund status: %2$s', 'give-monnify-gateway'),
                     $transactionReference,
                     $response->refundStatus
                 ),
@@ -181,7 +181,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
                 'donationId' => $donation->id,
                 'content' => sprintf(
                     /* translators: Donation note. %s: donation ID. */
-                    __('Error! Donation %s was NOT refunded. Find more details on the error in the logs at Donations > Tools > Logs. To refund the donation, use the Monnify dashboard tools.', 'give-monnify'),
+                    __('Error! Donation %s was NOT refunded. Find more details on the error in the logs at Donations > Tools > Logs. To refund the donation, use the Monnify dashboard tools.', 'give-monnify-gateway'),
                     $donation->id
                 ),
             ]);
@@ -246,7 +246,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         $client = $this->getClient();
 
         if ( ! $client->isReady()) {
-            throw new PaymentGatewayException(esc_html__('Monnify API keys are not configured', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('Monnify API keys are not configured', 'give-monnify-gateway'));
         }
 
         $realRedirectUrl = $this->generateSecureGatewayRouteUrl(
@@ -283,7 +283,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         ]);
 
         if (false === $response) {
-            throw new PaymentGatewayException(esc_html__('Unable to reach Monnify.', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('Unable to reach Monnify.', 'give-monnify-gateway'));
         }
 
         return InitializeTransactionResponse::fromArray((array) $response);
@@ -328,7 +328,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         $realRedirectUrl = '' !== $token ? get_transient('give_monnify_redirect_' . $token) : false;
 
         if (false === $realRedirectUrl) {
-            throw new PaymentGatewayException(esc_html__('This Monnify redirect link has expired or is invalid.', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('This Monnify redirect link has expired or is invalid.', 'give-monnify-gateway'));
         }
 
         return new RedirectResponse(esc_url_raw($realRedirectUrl));
@@ -344,20 +344,20 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         $donation = Donation::find($donationId);
 
         if ( ! $donation) {
-            throw new PaymentGatewayException(esc_html__('Donation not found.', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('Donation not found.', 'give-monnify-gateway'));
         }
 
         $paymentReference = give_get_payment_meta($donation->id, '_give_monnify_reference', true);
 
         if (empty($paymentReference)) {
-            throw new PaymentGatewayException(esc_html__('No Monnify reference found for this payment.', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('No Monnify reference found for this payment.', 'give-monnify-gateway'));
         }
 
         try {
             $response = $this->getClient()->verifyTransaction($paymentReference);
 
             if (false === $response) {
-                throw new PaymentGatewayException(esc_html__('Unable to verify Monnify transaction.', 'give-monnify'));
+                throw new PaymentGatewayException(esc_html__('Unable to verify Monnify transaction.', 'give-monnify-gateway'));
             }
 
             $donation->gatewayTransactionId = (string) give_clean($response->transactionReference ?? '');
@@ -369,7 +369,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
             throw new PaymentGatewayException(
                 sprintf(
                     /* translators: Monnify error message. */
-                    esc_html__('Monnify Error: %s', 'give-monnify'),
+                    esc_html__('Monnify Error: %s', 'give-monnify-gateway'),
                     esc_html( $e->getMessage() )
                 )
             );
