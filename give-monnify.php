@@ -9,15 +9,16 @@ use GiveMonnify\Monnify\ServiceProvider as MonnifyServiceProvider;
 
 /**
  * Plugin Name:         Give - Monnify Gateway
- * Plugin URI:          https://monnify.com/
  * Description:         Fundraise with Monnify and GiveWP
  * Version:             1.0.0
  * Requires at least:   6.6
  * Requires PHP:        7.4
  * Author:              Monnify
  * Author URI:          https://monnify.com/
+ * License:             GPLv3 or later
+ * License URI:         https://www.gnu.org/licenses/gpl-3.0.html
+ * Requires Plugins:    give
  * Text Domain:         give-monnify
- * Domain Path:         /languages
  */
 defined('ABSPATH') or exit;
 

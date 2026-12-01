@@ -32,6 +32,6 @@ class Notices
      */
     public static function giveInactive()
     {
-        echo View::load('notices/give-inactive');
+        echo wp_kses_post( View::load('notices/give-inactive') );
     }
 }

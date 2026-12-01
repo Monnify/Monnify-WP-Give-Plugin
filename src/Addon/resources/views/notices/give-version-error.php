@@ -1,8 +1,14 @@
 <?php defined( 'ABSPATH' ) or exit; ?>
 
 <strong>
-	<?php _e( 'Activation Error:', 'give-monnify' ); ?>
+	<?php esc_html_e( 'Activation Error:', 'give-monnify' ); ?>
 </strong>
-<?php _e( 'You must have', 'give-monnify' ); ?> <a href="https://givewp.com" target="_blank">Give</a>
-<?php _e( 'version', 'give-monnify' ); ?> <?php echo GIVE_MONNIFY_MIN_GIVE_VERSION; ?>+
-<?php printf( esc_html__( 'for the %1$s add-on to activate', 'give-monnify' ), GIVE_MONNIFY_NAME ); ?>.
+<?php esc_html_e( 'You must have', 'give-monnify' ); ?> <a href="https://givewp.com" target="_blank" rel="noopener noreferrer">Give</a>
+<?php esc_html_e( 'version', 'give-monnify' ); ?> <?php echo esc_html( GIVE_MONNIFY_MIN_GIVE_VERSION ); ?>+
+<?php
+printf(
+	/* translators: %1$s: add-on name. */
+	esc_html__( 'for the %1$s add-on to activate', 'give-monnify' ),
+	esc_html( GIVE_MONNIFY_NAME )
+);
+?>.

@@ -104,7 +104,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
 
             if (empty($response->checkoutUrl)) {
                 throw new PaymentGatewayException(
-                    __('Unable to initialize Monnify transaction.', 'give-monnify')
+                    esc_html__('Unable to initialize Monnify transaction.', 'give-monnify')
                 );
             }
 
@@ -115,8 +115,9 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         } catch (\Exception $e) {
             throw new PaymentGatewayException(
                 sprintf(
-                    __('Monnify Error: %s', 'give-monnify'),
-                    $e->getMessage()
+                    /* translators: Monnify error message. */
+                    esc_html__('Monnify Error: %s', 'give-monnify'),
+                    esc_html( $e->getMessage() )
                 )
             );
         }
@@ -131,7 +132,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
 
         if (empty($transactionReference)) {
             throw new PaymentGatewayException(
-                __('No Monnify transaction reference found for this payment.', 'give-monnify')
+                esc_html__('No Monnify transaction reference found for this payment.', 'give-monnify')
             );
         }
 
@@ -141,6 +142,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
                 'refundReference' => 'refund-' . $donation->id . '-' . time(),
                 'refundAmount' => (float) $donation->amount->formatToDecimal(),
                 'refundReason' => sprintf(
+                    /* translators: Refund reason sent to Monnify. %d: donation ID. */
                     __('Refund for donation #%d', 'give-monnify'),
                     $donation->id
                 ),
@@ -159,14 +161,15 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
                 ]);
 
                 throw new PaymentGatewayException(
-                    __('Unable to refund Monnify transaction. Please check the Monnify dashboard.', 'give-monnify')
+                    esc_html__('Unable to refund Monnify transaction. Please check the Monnify dashboard.', 'give-monnify')
                 );
             }
 
             DonationNote::create([
                 'donationId' => $donation->id,
                 'content' => sprintf(
-                    __('Donation refunded in Monnify for transaction reference: %s. Monnify refund status: %s', 'give-monnify'),
+                    /* translators: Donation note. %1$s: transaction reference, %2$s: refund status. */
+                    __('Donation refunded in Monnify for transaction reference: %1$s. Monnify refund status: %2$s', 'give-monnify'),
                     $transactionReference,
                     $response->refundStatus
                 ),
@@ -177,6 +180,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
             DonationNote::create([
                 'donationId' => $donation->id,
                 'content' => sprintf(
+                    /* translators: Donation note. %s: donation ID. */
                     __('Error! Donation %s was NOT refunded. Find more details on the error in the logs at Donations > Tools > Logs. To refund the donation, use the Monnify dashboard tools.', 'give-monnify'),
                     $donation->id
                 ),
@@ -242,7 +246,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         $client = $this->getClient();
 
         if ( ! $client->isReady()) {
-            throw new PaymentGatewayException(__('Monnify API keys are not configured', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('Monnify API keys are not configured', 'give-monnify'));
         }
 
         $realRedirectUrl = $this->generateSecureGatewayRouteUrl(
@@ -279,7 +283,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         ]);
 
         if (false === $response) {
-            throw new PaymentGatewayException(__('Unable to reach Monnify.', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('Unable to reach Monnify.', 'give-monnify'));
         }
 
         return InitializeTransactionResponse::fromArray((array) $response);
@@ -324,7 +328,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         $realRedirectUrl = '' !== $token ? get_transient('give_monnify_redirect_' . $token) : false;
 
         if (false === $realRedirectUrl) {
-            throw new PaymentGatewayException(__('This Monnify redirect link has expired or is invalid.', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('This Monnify redirect link has expired or is invalid.', 'give-monnify'));
         }
 
         return new RedirectResponse(esc_url_raw($realRedirectUrl));
@@ -340,20 +344,20 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         $donation = Donation::find($donationId);
 
         if ( ! $donation) {
-            throw new PaymentGatewayException(__('Donation not found.', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('Donation not found.', 'give-monnify'));
         }
 
         $paymentReference = give_get_payment_meta($donation->id, '_give_monnify_reference', true);
 
         if (empty($paymentReference)) {
-            throw new PaymentGatewayException(__('No Monnify reference found for this payment.', 'give-monnify'));
+            throw new PaymentGatewayException(esc_html__('No Monnify reference found for this payment.', 'give-monnify'));
         }
 
         try {
             $response = $this->getClient()->verifyTransaction($paymentReference);
 
             if (false === $response) {
-                throw new PaymentGatewayException(__('Unable to verify Monnify transaction.', 'give-monnify'));
+                throw new PaymentGatewayException(esc_html__('Unable to verify Monnify transaction.', 'give-monnify'));
             }
 
             $donation->gatewayTransactionId = (string) give_clean($response->transactionReference ?? '');
@@ -364,8 +368,9 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         } catch (\Exception $e) {
             throw new PaymentGatewayException(
                 sprintf(
-                    __('Monnify Error: %s', 'give-monnify'),
-                    $e->getMessage()
+                    /* translators: Monnify error message. */
+                    esc_html__('Monnify Error: %s', 'give-monnify'),
+                    esc_html( $e->getMessage() )
                 )
             );
         }
@@ -383,7 +388,7 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
         }
 
         $url = 'https://app.monnify.com/transactions';
-        $transactionLink = '<a href="' . esc_url($url) . '" target="_blank">' . $gatewayTransactionId . '</a>';
+        $transactionLink = '<a href="' . esc_url($url) . '" target="_blank">' . esc_html( $gatewayTransactionId ) . '</a>';
 
         return apply_filters('give_monnify_link_payment_details_transaction_id', $transactionLink);
     }
@@ -397,17 +402,26 @@ class MonnifyGateway extends PaymentGateway implements WebhookNotificationsListe
      */
     public function webhookNotificationsListener()
     {
-        // only a post with a Monnify signature header gets our attention
-        if ((strtoupper($_SERVER['REQUEST_METHOD']) != 'POST') || ! array_key_exists('HTTP_MONNIFY_SIGNATURE', $_SERVER)) {
+        // Only a POST with a Monnify signature header gets our attention.
+        $requestMethod = isset($_SERVER['REQUEST_METHOD']) ? strtoupper(sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD']))) : '';
+        $signature = isset($_SERVER['HTTP_MONNIFY_SIGNATURE']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_MONNIFY_SIGNATURE'])) : '';
+
+        if ('POST' !== $requestMethod || '' === $signature) {
             wp_die('Unauthorized request');
         }
 
-        // Retrieve the request's body
-        $input = @file_get_contents('php://input');
-        $secretKey = give_get_option('monnify_' . (give_is_test_mode() ? 'test' : 'live') . '_secret_key');
+        // Retrieve the request body.
+        $input = file_get_contents('php://input');
+        $input = false === $input ? '' : $input;
+        $secretKey = (string) give_get_option('monnify_' . (give_is_test_mode() ? 'test' : 'live') . '_secret_key');
 
-        // constant-time comparison to avoid a timing attack
-        if ( ! hash_equals(hash_hmac('sha512', $input, (string) $secretKey), $_SERVER['HTTP_MONNIFY_SIGNATURE'])) {
+        // Without a configured secret, the HMAC would be computable by anyone (an empty key), so refuse.
+        if ('' === $secretKey) {
+            wp_die('Unauthorized request');
+        }
+
+        // Constant-time comparison to avoid a timing attack.
+        if ( ! hash_equals(hash_hmac('sha512', $input, $secretKey), $signature)) {
             wp_die('Unauthorized request');
         }
 

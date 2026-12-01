@@ -18,28 +18,30 @@ class ProcessWebhookNotifications
         }
 
         $eventData = $request->eventData;
+        $transactionReference = isset($eventData->transactionReference) ? sanitize_text_field((string) $eventData->transactionReference) : '';
 
         switch ($request->eventType) {
             case 'SUCCESSFUL_TRANSACTION':
-                if (empty($eventData->transactionReference)) {
+                if ('' === $transactionReference) {
                     return;
                 }
 
-                $gateway->webhook->events->donationCompleted($eventData->transactionReference);
+                $gateway->webhook->events->donationCompleted($transactionReference);
 
                 break;
             case 'SUCCESSFUL_REFUND':
-                if (empty($eventData->transactionReference)) {
+                if ('' === $transactionReference) {
                     return;
                 }
 
                 $message = sprintf(
-                    __('Donation refunded in Monnify for transaction reference: %s. Monnify refund status: %s', 'give-monnify'),
-                    $eventData->transactionReference,
+                    /* translators: 1. Monnify transaction reference. 2. Monnify refund status. */
+                    __('Donation refunded in Monnify for transaction reference: %1$s. Monnify refund status: %2$s', 'give-monnify'),
+                    $transactionReference,
                     $eventData->refundStatus ?? ''
                 );
 
-                $gateway->webhook->events->donationRefunded($eventData->transactionReference, $message);
+                $gateway->webhook->events->donationRefunded($transactionReference, $message);
 
                 break;
         }

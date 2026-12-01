@@ -128,10 +128,10 @@ class MonnifySettings
      */
     public static function addMonnifyWebhookField($value, $option_value)
     {
-        $wrapperClass = ! empty($value['wrapper_class']) ? 'class="' . esc_attr($value['wrapper_class']) . '"' : '';
+        $wrapperClass = ! empty($value['wrapper_class']) ? $value['wrapper_class'] : '';
         $webhookUrl = isset($value['default']) ? esc_url($value['default']) : '';
         ?>
-        <tr valign="top" <?php echo $wrapperClass; ?>>
+        <tr valign="top" class="<?php echo esc_attr($wrapperClass); ?>">
             <th scope="row" class="titledesc">
                 <label><?php esc_html_e('Monnify Webhooks', 'give-monnify'); ?></label>
             </th>
@@ -140,10 +140,12 @@ class MonnifySettings
                     <p class="give-monnify-webhook-explanation" style="margin-bottom: 15px;">
                         <?php
                         esc_html_e('In order for Monnify to function properly, you must configure your Monnify webhooks.', 'give-monnify');
-                        printf(
-                            /* translators: 1. Webhook settings page. */
-                            ' ' . __('You can visit your <a href="%1$s" target="_blank">Monnify Account Dashboard</a> to add a new webhook.', 'give-monnify'),
-                            esc_url('https://app.monnify.com/')
+                        echo wp_kses_post(
+                            ' ' . sprintf(
+                                /* translators: 1. Monnify account dashboard URL. */
+                                __('You can visit your <a href="%1$s" target="_blank">Monnify Account Dashboard</a> to add a new webhook.', 'give-monnify'),
+                                esc_url('https://app.monnify.com/')
+                            )
                         );
                         echo ' ';
                         esc_html_e('Please add a new webhook endpoint for the following URL:', 'give-monnify');

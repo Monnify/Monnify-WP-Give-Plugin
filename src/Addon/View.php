@@ -35,7 +35,7 @@ class View
         $template = GIVE_MONNIFY_DIR . "src/{$domain}/resources/views/{$file}.php";
 
         if ( ! file_exists($template)) {
-            throw new InvalidArgumentException("View template file {$template} does not exist");
+            throw new InvalidArgumentException( "View template file " . esc_html( $template ) . " does not exist" );
         }
 
         ob_start();
@@ -47,7 +47,7 @@ class View
             return $content;
         }
 
-        echo $content;
+        echo wp_kses_post( $content );
     }
 
     /**
